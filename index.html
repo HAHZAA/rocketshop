@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link id="favicon" rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RocketShop</title>
+    
+    <script>
+      // Minimal, blocking script to prevent FOUC (Flash Of Unstyled Content)
+      // This runs before React and sets the theme based on user preference.
+      (function() {
+        function getInitialTheme() {
+          try {
+            const storedTheme = window.localStorage.getItem('rocketshop_theme');
+            if (storedTheme) return storedTheme;
+          } catch (e) { /* ignore */ }
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        const theme = getInitialTheme();
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    
+    <style>
+      /* Global smooth transition for theme changes */
+      html, body {
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      /* Dark mode input color fix for better readability */
+      html.dark input,
+      html.dark textarea,
+      html.dark select {
+        /* Using !important to override inline Tailwind classes for a global fix */
+        background-color: #1E1E1E !important;
+        border-color: #444 !important;
+        color: #FFFFFF !important;
+      }
+
+      /* Style for placeholders in dark mode */
+      html.dark input::placeholder,
+      html.dark textarea::placeholder {
+        color: #9CA3AF;
+      }
+      
+      /* Override browser's default autofill style for dark mode */
+      html.dark input:-webkit-autofill,
+      html.dark input:-webkit-autofill:hover, 
+      html.dark input:-webkit-autofill:focus,
+      html.dark input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #1E1E1E inset !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border-color: #444 !important;
+      }
+    </style>
+    
+    <!-- Tailwind CSS is configured below -->
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- EmailJS SDK for password recovery emails -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <style>
+      /* Custom Swiper Styles for Product Gallery */
+      .product-gallery .swiper-pagination-bullet {
+        background-color: white !important;
+        opacity: 0.7 !important;
+        width: 8px !important;
+        height: 8px !important;
+        transition: all 0.2s ease-in-out !important;
+      }
+      .product-gallery .swiper-pagination-bullet-active {
+        opacity: 1 !important;
+        transform: scale(1.1) !important;
+        background-color: #FF007F !important; /* magenta */
+      }
+      .product-gallery .swiper-button-next, .product-gallery .swiper-button-prev {
+        color: #2C3E50 !important; /* indigo */
+        background-color: rgba(255, 255, 255, 0.85);
+        border-radius: 9999px;
+        width: 40px !important;
+        height: 40px !important;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+      .product-gallery:hover .swiper-button-next,
+      .product-gallery:hover .swiper-button-prev {
+        opacity: 1;
+      }
+      .product-gallery .swiper-button-next::after, .product-gallery .swiper-button-prev::after {
+        font-size: 18px !important;
+        font-weight: 900 !important;
+      }
+      /* Custom class to hide scrollbars */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+    </style>
+    
+    <script>
+      // Configure Tailwind CSS
+      tailwind.config = {
+        darkMode: 'class', // Enable class-based dark mode
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              // Add app's custom colors for easy use in utility classes
+              indigo: '#2C3E50',
+              magenta: '#FF007F',
+              mint: '#BEEBE4',
+              grey: '#F0F0F0',
+              yellow: '#FFD700',
+              green: '#39FF14',
+            }
+          },
+        },
+      }
+    </script>
+    
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.4",
+    "react-draggable": "https://aistudiocdn.com/react-draggable@^4.5.0",
+    "react-rnd": "https://aistudiocdn.com/react-rnd@^10.5.2",
+    "firebase-admin": "https://aistudiocdn.com/firebase-admin@^13.5.0",
+    "firebase-functions": "https://aistudiocdn.com/firebase-functions@^6.6.0",
+    "swiper/": "https://aistudiocdn.com/swiper@^11.1.8/",
+    "swiper/modules": "https://aistudiocdn.com/swiper@^11.1.8/modules",
+    "swiper/react": "https://aistudiocdn.com/swiper@^11.1.8/react",
+    "mysql2/": "https://aistudiocdn.com/mysql2@^3.15.3/",
+    "dotenv": "https://aistudiocdn.com/dotenv@^17.2.3",
+    "express": "https://aistudiocdn.com/express@^5.1.0",
+    "cors": "https://aistudiocdn.com/cors@^2.8.5"
+  }
+}
+</script>
+</head>
+  <body class="font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
